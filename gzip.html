@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+    <body>
+        <h1>Hello World</h1>
+        <input type="file" id="gzipFile">
+        <script>
+            console.log('Hello, World!');
+            async function uploadGzipFile(gzipFileBlob) {
+            try {
+                const response = await fetch('http://localhost:8080/api/upload/gzip-extract', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/x-gzip',
+                    // 'Authorization': 'Bearer your-token' // 如果需要
+                },
+                body: gzipFileBlob // 这是一个 .gz 文件的 Blob 或 File 对象
+                });
+
+                const result = await response.json();
+                if (response.ok) {
+                console.log('Upload success!', result);
+                } else {
+                console.error('Upload failed!', result);
+                }
+            } catch (error) {
+                console.error('Request failed:', error);
+            }
+            }
+
+            // 假设你有一个文件输入框 <input type="file" id="gzipFile">
+            document.getElementById('gzipFile').addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            if (file) {
+                uploadGzipFile(file);
+            }
+            });
+        </script>
+    </body>
+</html>
